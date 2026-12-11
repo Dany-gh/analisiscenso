@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Censo 2022 · Tablero de datos de Argentina y Catamarca</title>
+<meta name="description" content="Tablero interactivo con los datos definitivos del Censo Nacional 2022 (INDEC): población, provincias, hogares, servicios, educación, salud y departamentos de Catamarca.">
+<meta name="theme-color" content="#070b16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Censo 2022 · La Argentina que el censo contó">
+<meta property="og:description" content="Tablero interactivo con los resultados definitivos del Censo Nacional 2022 del INDEC.">
+<meta property="og:locale" content="es_AR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b16'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ffb13d'/%3E%3Cg stroke='%23ffb13d' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 8v7M32 49v7M8 32h7M49 32h7M15 15l5 5M44 44l5 5M49 15l-5 5M20 44l-5 5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="barra" id="barra">
+  <div class="barra__interior">
+    <a class="marca" href="#inicio" aria-label="Censo 2022, ir al inicio">
+      <span class="marca__sol" aria-hidden="true"></span>
+      <span class="marca__texto">Censo<strong>22</strong></span>
+    </a>
+    <nav class="menu" aria-label="Secciones del tablero">
+      <a href="#numeros">Números</a>
+      <a href="#provincias">Provincias</a>
+      <a href="#cocina">Cocina</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#catamarca">Catamarca</a>
+      <a href="#densidad">Densidad</a>
+      <a href="#historia">Historia</a>
+      <a href="#edades">Edades</a>
+      <a href="#salud">Salud</a>
+      <a href="#educacion">Educación</a>
+      <a href="#deptos">Departamentos</a>
+    </nav>
+    <div class="barra__progreso" aria-hidden="true"><span id="progreso"></span></div>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- ============ PORTADA ============ -->
+  <section class="portada" id="inicio">
+    <div class="portada__sol" aria-hidden="true"></div>
+    <div class="envoltorio portada__interior">
+      <p class="etiqueta">Censo Nacional de Población, Hogares y Viviendas · 2022</p>
+      <h1>La Argentina<br><em>que el censo contó.</em></h1>
+      <p class="portada__bajada">
+        Cuarenta y cinco millones de personas, veinticuatro provincias y una forma de
+        vivir que cambia de un mapa al otro. Este tablero recorre los resultados
+        definitivos del <strong>INDEC</strong> y los cruza con Catamarca, la provincia
+        que nos toca de cerca.
+      </p>
+      <div class="portada__datos" id="portada-datos">
+        <article class="dato-portada">
+          <span class="dato-portada__num" data-contador="45892285">45.892.285</span>
+          <span class="dato-portada__rot">habitantes en el país</span>
+        </article>
+        <article class="dato-portada">
+          <span class="dato-portada__num" data-contador="429562">429.562</span>
+          <span class="dato-portada__rot">en Catamarca</span>
+        </article>
+        <article class="dato-portada">
+          <span class="dato-portada__num" data-contador="15932302">15.932.302</span>
+          <span class="dato-portada__rot">hogares censados</span>
+        </article>
+        <article class="dato-portada">
+          <span class="dato-portada__num" data-contador="3669710.7" data-decimales="1">3.669.710,7</span>
+          <span class="dato-portada__rot">km² de superficie</span>
+        </article>
+      </div>
+      <a class="portada__bajar" href="#numeros">
+        <span>Empezar a mirar</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 01 NÚMEROS CLAVE ============ -->
+  <section class="seccion envoltorio revelar" id="numeros">
+    <header class="seccion__cabecera">
+      <span class="seccion__nro">01</span>
+      <div>
+        <h2>Números clave</h2>
+        <p class="seccion__bajada">
+          Los grandes totales del censo, con la mirada puesta en Argentina y en Catamarca.
+        </p>
+      </div>
+    </header>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grilla grilla--2">
+      <article class="tarjeta">
+        <header class="tarjeta__cabecera">
+          <h3>Hogares con internet</h3>
+          <p class="tarjeta__nota">Porcentaje sobre el total de hogares</p>
+        </header>
+        <div class="grilla grilla--2 grilla--ajustada">
+          <div class="medidor" data-medidor="argentina" data-valor="76.5">
+            <div class="medidor__canvas"><canvas id="medidor-internet-pais" aria-label="76,5 % de los hogares de Argentina tiene internet"></canvas></div>
+            <p class="medidor__rot">Argentina</p>
+          </div>
+          <div class="medidor" data-medidor="catamarca" data-valor="63.7">
+            <div class="medidor__canvas"><canvas id="medidor-internet-cat" aria-label="63,7 % de los hogares de Catamarca tiene internet"></canvas></div>
+            <p class="medidor__rot">Catamarca</p>
+          </div>
+        </div>
+        <p class="tarjeta__pie" id="nota-internet"></p>
+      </article>
+
+      <article class="tarjeta">
+        <header class="tarjeta__cabecera">
+          <h3>Catamarca frente al país</h3>
+          <p class="tarjeta__nota">Servicios en el hogar · la marca indica el promedio nacional</p>
+        </header>
+        <ul class="barras" id="barras-catamarca"></ul>
+      </article>
+    </div>
+
+    <div class="grilla grilla--3 grilla--ajustada">
+      <article class="tarjeta tarjeta--mini">
+        <span class="mini__nro" id="mini-crecimiento">14,4 %</span>
+        <h3>Creció el país</h3>
+        <p>Entre 2010 y 2022. Catamarca creció 16,8 %, por encima del promedio nacional.</p>
+      </article>
+      <article class="tarjeta tarjeta--mini">
+        <span class="mini__nro" id="mini-territorio">2,8 %</span>
+        <h3>del territorio nacional</h3>
+        <p>Catamarca ocupa 101.486 km² y concentra menos del 1 % de la población del país.</p>
+      </article>
+      <article class="tarjeta tarjeta--mini">
+        <span class="mini__nro" id="mini-mayores">10,1 %</span>
+        <h3>Mayores de 65 años</h3>
+        <p>En Catamarca. En todo el país son el 11,8 %; en 1970 eran apenas el 7 %.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 02 PROVINCIAS ============ -->
+  <section class="seccion envoltorio revelar" id="provincias">
+    <header class="seccion__cabecera">
+      <span class="seccion__nro">02</span>
+      <div>
+        <h2>Veinticuatro provincias</h2>
+        <p class="seccion__bajada">
+          Dónde vive la gente, cuánto creció cada distrito y cómo se reparte el territorio.
+        </p>
+      </div>
+    </header>
+
+    <div class="grilla grilla--2">
+      <article class="tarjeta tarjeta--ancha">
+        <header class="tarjeta__cabecera tarjeta__cabecera--fila">
+          <div>
+            <h3>Población por provincia</h3>
+            <p class="tarjeta__nota">Habitantes, ordenado de mayor a menor</p>
+          </div>
+          <div class="interruptor" role="group" aria-label="Año de comparación">
+            <button type="button" class="chip" data-anio="2022" aria-pressed="true">2022</button>
+            <button type="button" class="chip" data-anio="2010" aria-pressed="false">2010</button>
+          </div>
+        </header>
+        <div class="chart-box" style="--alto:640px">
+          <canvas id="grafico-provincias" role="img" aria-label="Barras horizontales con la población de cada provincia"></canvas>
+        </div>
+      </article>
+
+      <div class="columna">
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera tarjeta__cabecera--fila">
+            <div>
+              <h3>Territorio y densidad</h3>
+              <p class="tarjeta__nota">Superficie (eje X) y habitantes por km² (eje Y). El tamaño del círculo es la población.</p>
+            </div>
+          </header>
+          <div class="chart-box" style="--alto:330px">
+            <canvas id="grafico-burbujas" role="img" aria-label="Gráfico de burbujas de superficie y densidad por provincia"></canvas>
+          </div>
+          <label class="casilla">
+            <input type="checkbox" id="burbujas-caba"> Incluir Ciudad de Buenos Aires (densidad 15.161)
+          </label>
+        </article>
+
+        <article class="tarjeta">
+          <header class="tarjeta__cabecera">
+            <h3>¿Quién creció más?</h3>
+            <p class="tarjeta__nota">Variación de población 2010–2022 (%)</p>
+          </header>
+          <div class="chart-box" style="--alto:330px">
+            <canvas id="grafico-crecimiento" role="img" aria-label="Barras horizontales con el crecimiento porcentual de cada provincia"></canvas>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <article class="tarjeta">
+      <header class="tarjeta__cabecera tarjeta__cabecera--fila">
+        <div>
+          <h3>La tabla completa</h3>
+          <p class="tarjeta__nota">Hacé clic en los encabezados para ordenar</p>
+        </div>
+        <p class="leyenda-solapa" id="leyenda-provincias"></p>
+      </header>
+      <div class="tabla-envoltorio">
+        <table class="tabla" id="tabla-provincias">
+          <thead>
+            <tr>
+              <th scope="col" data-orden="texto" class="es-numero-orden">Provincia</th>
+              <th scope="col" data-orden="numero">Población 2010</th>
+              <th scope="col" data-orden="numero">Población 2022</th>
+              <th scope="col" data-orden="numero">Crecimiento</th>
+              <th scope="col" data-orden="numero">Mujeres 2022</th>
+              <th scope="col" data-orden="numero">Varones 2022</th>
+              <th scope="col" data-orden="numero">Superficie km²</th>
+              <th scope="col" data-orden="numero">Densidad</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 03 COCINA ============ -->
+  <section class="seccion envoltorio revelar" id="cocina">
+    <header class="seccion__cabecera">
+      <span class="seccion__nro">03</span>
+      <div>
+        <h2>Con qué se cocina</h2>
+        <p class="seccion__bajada">
+          El gas en garrafa manda en buena parte del país; el gas de red dibuja otro mapa.
+        </p>
+      </div>
+    </header>
+
+    <article class="tarjeta">
+      <header class="tarjeta__cabecera tarjeta__cabecera--fila">
+        <div>
+          <h3>Combustible principal para cocinar</h3>
+          <p class="tarjeta__nota">Hogares por provincia · pasá el mouse para ver los valores</p>
+        </div>
+        <div class="interruptor" role="group" aria-label="Unidad del gráfico">
+          <button type="button" class="chip" data-modo="pct" aria-pressed="true">Porcentaje</button>
+          <button type="button" class="chip" data-modo="abs" aria-pressed="false">Hogares</button>
+        </div>
+      </header>
+      <div class="chart-box" style="--alto:720px">
+        <canvas id="grafico-cocina" role="img" aria-label="Barras apiladas con el combustible principal para cocinar en cada provincia"></canvas>
+      </div>
+      <div class="leyenda" id="leyenda-cocina"></div>
+    </article>
+
+    <div class="grilla grilla--3 grilla--ajustada">
+      <article class="tarjeta tarjeta--mini">
+        <span class="mini__nro">75 %</span>
+        <h3>Garrafa en Catamarca</h3>
+        <p>101.417 de los 135.153 hogares catamarqueños cocinan con gas en garrafa.</p>
+      </article>
+      <article class="tarjeta tarjeta--mini">
+        <span class="mini__nro">15,3 %</span>
+        <h3>Gas de red</h3>
+        <p>En el país llega al 52,7 %. La red todavía no cubre como en el centro y el sur.</p>
+      </article>
+      <article class="tarjeta tarjeta--mini">
+        <span class="mini__nro">3,4 %</span>
+        <h3>Leña o carbón</h3>
+        <p>En Catamarca son 4.569 hogares; en todo el país el promedio es 1,4 %.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 04 SERVICIOS ============ -->
+  <section class="seccion envoltorio revelar" id="servicios">
+    <header class="seccion__cabecera">
+      <span class="seccion__nro">04</span>
+      <div>
+        <h2>Servicios en el hogar</h2>
+        <p class="seccion__bajada">
+          Agua, cloaca, gas, internet y computadora: cinco columnas para leer las brechas
+          entre provincias de un solo vistazo.
+        </p>
+      </div>
+    </header>
+
+    <article class="tarjeta">
+      <header class="tarjeta__cabecera tarjeta__cabecera--fila">
+        <div>
+          <h3>Mapa de calor de cobertura</h3>
+          <p class="tarjeta__nota">Porcentaje de hogares con cada servicio · ordenado por internet</p>
+        </div>
+        <div class="leyenda-escala" aria-hidden="true">
+          <span>0 %</span><i></i><span>100 %</span>
+        </div>
+      </header>
+      <div class="mapa-calor" id="mapa-calor"></div>
+      <p class="tarjeta__pie">
+        Cada celda es una provincia. Más claro, más cobertura. Catamarca destaca en agua
+        de red (93,8 %) y queda atrás en gas de red (15,3 %) y cloacas (51,6 %).
+      </p>
+    </article>
+  </section>
+
+  <!-- ============ 05 CATAMARCA ============ -->
+  <section class="seccion envoltorio revelar" id="catamarca">
+    <header class="seccion__cabecera">
+      <span class="seccion__nro">05</span>
+      <div>
+        <h2>Catamarca contra el país</h2>
+        <p class="seccion__bajada">
+          Seis indicadores, dos realidades. El radar muestra dónde la provincia está por
+          encima o por debajo del promedio nacional.
+        </p>
+      </div>
+    </header>
+
+    <div class="grilla grilla--2">
+      <article class="tarjeta tarjeta--ancha">
+        <header class="tarjeta__cabecera">
+          <h3>Perfil comparado</h3>
+          <p class="tarjeta__nota">Porcentaje de hogares, salvo obra social (personas)</p>
+        </header>
+        <div class="chart-box" style="--alto:430px">
+          <canvas id="grafico-radar" role="img" aria-label="Gráfico de radar que compara Argentina y Catamarca en seis indicadores"></canvas>
+        </div>
+      </article>
+      <article class="tarjeta">
+        <header class="tarjeta__cabecera">
+          <h3>Lo que dice el radar</h3>
+        </header>
+        <ul class="lista-hallazgos">
+          <li>
+            <span class="punto punto--teal"></span>
+            Catamarca <strong>supera al país</strong> en agua de red: 93,8 % contra 85 %.
+          </li>
+          <li>
+            <span class="punto punto--coral"></span>
+            La brecha más grande es el <strong>gas de red</strong>: 15,3 % contra 52,7 %.
+          </li>
+          <li>
+            <span class="punto punto--amber"></span>
+            En <strong>cloacas</strong> está diez puntos abajo: 51,6 % contra 61,3 %.
+          </li>
+          <li>
+            <span class="punto punto--violeta"></span>
+            <strong>Internet</strong> llega a 63,7 % de los hogares, casi trece puntos menos
+            que el 76,5 % nacional.
+          </li>
+          <li>
+            <span class="punto punto--azul"></span>
+            <strong>Obra social o prepaga</strong>: 56,5 % de las personas, frente a 60,9 %
+            en todo el país.
+          </li>
+        </ul>
+        <div class="destacado">
+          <span class="destacado__nro">0,9 %</span>
+          <p>de la población del país vive en Catamarca, en el 2,8 % del territorio.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 06 DENSIDAD E INTERNET ============ -->
+  <section class="seccion envoltorio revelar" id="densidad">
+    <header class="seccion__cabecera">
+      <span class="seccion__nro">06</span>
+      <div>
+        <h2>Densidad e internet</h2>
+        <p class="seccion__bajada">
+          ¿Vivir más apretados significa estar más conectados? El gráfico sugiere que no
+          necesariamente.
+        </p>
+      </div>
+    </header>
+
+    <div class="grilla grilla--2">
+      <article class="tarjeta tarjeta--ancha">
+        <header class="tarjeta__cabecera tarjeta__cabecera--fila">
+          <div>
+            <h3>Cada punto, una provincia</h3>
+            <p class="tarjeta__nota">Densidad (hab/km²) e internet en el hogar (%)</p>
+          </div>
+          <label class="casilla casilla--compacta">
+            <input type="checkbox" id="dispersion-caba"> Incluir CABA
+          </label>
+        </header>
+        <div class="chart-box" style="--alto:430px">
+          <canvas id="grafico-dispersion" role="img" aria-label="Gráfico de dispersión de densidad de población y hogares con internet"></canvas>
+        </div>
+      </article>
+      <article class="tarjeta">
+        <header class="tarjeta__cabecera">
+          <h3>Extremos del mapa</h3>
+        </header>
+        <ul class="ranking" id="ranking-internet"></ul>
+        <p class="tarjeta__pie">
+          La Ciudad de Buenos Aires tiene la densidad más alta del país (15.161 hab/km²) y
+          también la mayor cobertura de internet (90 %). Pero la relación no es lineal:
+          Tierra del Fuego tiene 0,2 hab/km² y 82,6 % de hogares conectados.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 07 HISTORIA ============ -->
+  <section class="seccion envoltorio revelar" id="historia">
+    <header class="seccion__cabecera">
+      <span class="seccion__nro">07</span>
+      <div>
+        <h2>Ciento cincuenta años de censos</h2>
+        <p class="seccion__bajada">
+          De 1,8 millones de habitantes en 1869 a 45,9 millones en 2022. Y una población
+          que envejece de a poco.
+        </p>
+      </div>
+    </header>
+
+    <div class="grilla grilla--2">
+      <article class="tarjeta tarjeta--ancha">
+        <header class="tarjeta__cabecera tarjeta__cabecera--fila">
+          <div>
+            <h3>Población total en cada censo</h3>
+            <p class="tarjeta__nota">Argentina, 1869–2022</p>
+          </div>
+          <div class="interruptor" role="group" aria-label="Tipo de gráfico">
+            <button type="button" class="chip" data-tipo="linea" aria-pressed="true">Línea</button>
+            <button type="button" class="chip" data-tipo="area" aria-pressed="false">Área</button>
+          </div>
+        </header>
+        <div class="chart-box" style="--alto:400px">
+          <canvas id="grafico-censos" role="img" aria-label="Evolución de la población total del país en cada censo"></canvas>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <header class="tarjeta__cabecera">
+          <h3>Mayores de 65 años</h3>
+          <p class="tarjeta__nota">Porcentaje de la población · 1970–2022</p>
+        </header>
+        <div class="chart-box" style="--alto:400px">
+          <canvas id="grafico-mayores" role="img" aria-label="Dos líneas con el porcentaje de mayores de 65 años en Argentina y Catamarca"></canvas>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 08 EDADES ============ -->
+  <section class="seccion envoltorio revelar" id="edades">
+    <header class="seccion__cabecera">
+      <span class="seccion__nro">08</span>
+      <div>
+        <h2>La pirámide de la población</h2>
+        <p class="seccion__bajada">
+          Mujeres a la izquierda, varones a la derecha. Cada barra es un grupo de cinco
+          años de edad.
+        </p>
+      </div>
+    </header>
+
+    <article class="tarjeta">
+      <header class="tarjeta__cabecera tarjeta__cabecera--fila">
+        <div>
+          <h3>Población por edad y sexo registrado al nacer</h3>
+          <p class="tarjeta__nota">Total del país · Censo 2022</p>
+        </div>
+        <div class="leyenda leyenda--compacta">
+          <span><i class="muestra muestra--violeta"></i>Mujeres</span>
+          <span><i class="muestra muestra--teal"></i>Varones</span>
+        </div>
+      </header>
+      <div class="chart-box" style="--alto:620px">
+        <canvas id="grafico-edades" role="img" aria-label="Pirámide de población por grupo de edad y sexo"></canvas>
+      </div>
+      <p class="tarjeta__pie">
+        El grupo de 25 a 29 años es el más numeroso (3,58 millones de personas). En los
+        mayores de 80 la diferencia entre mujeres y varones se hace muy marcada: hay casi
+        el doble de mujeres que de varones.
+      </p>
+    </article>
+  </section>
+
+  <!-- ============ 09 SALUD Y SEXO ============ -->
+  <section class="seccion envoltorio revelar" id="salud">
+    <header class="seccion__cabecera">
+      <span class="seccion__nro">09</span>
+      <div>
+        <h2>Salud y sexo</h2>
+        <p class="seccion__bajada">
+          Cobertura de salud y composición por sexo registrado al nacer. Elegí el gráfico
+          que quieras mirar.
+        </p>
+      </div>
+    </header>
+
+    <div class="grilla grilla--2">
+      <article class="tarjeta">
+        <header class="tarjeta__cabecera tarjeta__cabecera--fila">
+          <div>
+            <h3>Cobertura de salud</h3>
+            <p class="tarjeta__nota" id="nota-cobertura">Argentina</p>
+          </div>
+          <div class="interruptor" role="group" aria-label="Tipo de gráfico">
+            <button type="button" class="chip" data-tipo-salud="torta" aria-pressed="true">Torta</button>
+            <button type="button" class="chip" data-tipo-salud="dona" aria-pressed="false">Dona</button>
+            <button type="button" class="chip" data-tipo-salud="polar" aria-pressed="false">Área polar</button>
+          </div>
+        </header>
+        <div class="chart-box" style="--alto:380px">
+          <canvas id="grafico-salud" role="img" aria-label="Distribución de la población por cobertura de salud"></canvas>
+        </div>
+        <div class="interruptor interruptor--centrado" role="group" aria-label="Jurisdicción">
+          <button type="button" class="chip" data-jurisdiccion="argentina" aria-pressed="true">Argentina</button>
+          <button type="button" class="chip" data-jurisdiccion="catamarca" aria-pressed="false">Catamarca</button>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <header class="tarjeta__cabecera tarjeta__cabecera--fila">
+          <div>
+            <h3>Sexo registrado al nacer</h3>
+            <p class="tarjeta__nota">Población total · 2022</p>
+          </div>
+          <div class="interruptor" role="group" aria-label="Jurisdicción">
+            <button type="button" class="chip" data-sexo="argentina" aria-pressed="true">Argentina</button>
+            <button type="button" class="chip" data-sexo="catamarca" aria-pressed="false">Catamarca</button>
+          </div>
+        </header>
+        <div class="chart-box" style="--alto:380px">
+          <canvas id="grafico-sexo" role="img" aria-label="Composición de la población por sexo registrado al nacer"></canvas>
+          <div class="centro-dona" id="centro-sexo"></div>
+        </div>
+        <ul class="lista-datos" id="detalle-sexo"></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 10 EDUCACIÓN ============ -->
+  <section class="seccion envoltorio revelar" id="educacion">
+    <header class="seccion__cabecera">
+      <span class="seccion__nro">10</span>
+      <div>
+        <h2>Hasta dónde se llega en la escuela</h2>
+        <p class="seccion__bajada">
+          Población de 5 años y más que ya no asiste, según el máximo nivel alcanzado.
+        </p>
+      </div>
+    </header>
+
+    <article class="tarjeta">
+      <header class="tarjeta__cabecera">
+        <h3>El embudo educativo</h3>
+        <p class="tarjeta__nota">Total del país · cada barra cuenta a quienes completaron ese nivel o uno superior</p>
+      </header>
+      <div class="embudo" id="embudo"></div>
+    </article>
+
+    <div class="grilla grilla--2">
+      <article class="tarjeta tarjeta--ancha">
+        <header class="tarjeta__cabecera">
+          <h3>Nivel alcanzado: completo e incompleto</h3>
+          <p class="tarjeta__nota">Hogares y personas de 5 años y más · total del país</p>
+        </header>
+        <div class="chart-box" style="--alto:420px">
+          <canvas id="grafico-nivel" role="img" aria-label="Barras apiladas con el nivel educativo alcanzado, completo e incompleto"></canvas>
+        </div>
+      </article>
+      <article class="tarjeta">
+        <header class="tarjeta__cabecera">
+          <h3>El detalle</h3>
+          <p class="tarjeta__nota">Personas por nivel educativo</p>
+        </header>
+        <div class="tabla-envoltorio tabla-envoltorio--compacta">
+          <table class="tabla" id="tabla-nivel">
+            <thead>
+              <tr>
+                <th scope="col">Nivel</th>
+                <th scope="col">Incompleto</th>
+                <th scope="col">Completo</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 11 DEPARTAMENTOS ============ -->
+  <section class="seccion envoltorio revelar" id="deptos">
+    <header class="seccion__cabecera">
+      <span class="seccion__nro">11</span>
+      <div>
+        <h2>Catamarca, departamento por departamento</h2>
+        <p class="seccion__bajada">
+          Dieciséis departamentos. El valle concentra la población; la puna y la montaña,
+          el territorio.
+        </p>
+      </div>
+    </header>
+
+    <div class="grilla grilla--2">
+      <article class="tarjeta tarjeta--ancha">
+        <header class="tarjeta__cabecera">
+          <h3>Población 2022</h3>
+          <p class="tarjeta__nota">Habitantes por departamento</p>
+        </header>
+        <div class="chart-box" style="--alto:560px">
+          <canvas id="grafico-deptos" role="img" aria-label="Barras horizontales con la población de cada departamento de Catamarca"></canvas>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <header class="tarjeta__cabecera">
+          <h3>Variación 2010–2022</h3>
+          <p class="tarjeta__nota">Crecimiento porcentual</p>
+        </header>
+        <div class="chart-box" style="--alto:560px">
+          <canvas id="grafico-deptos-var" role="img" aria-label="Barras horizontales con la variación porcentual de cada departamento"></canvas>
+        </div>
+      </article>
+    </div>
+
+    <article class="tarjeta">
+      <header class="tarjeta__cabecera tarjeta__cabecera--fila">
+        <div>
+          <h3>Tabla de departamentos</h3>
+          <p class="tarjeta__nota">Hacé clic en los encabezados para ordenar</p>
+        </div>
+      </header>
+      <div class="tabla-envoltorio">
+        <table class="tabla" id="tabla-deptos">
+          <thead>
+            <tr>
+              <th scope="col" data-orden="texto">Departamento</th>
+              <th scope="col" data-orden="numero">Población 2010</th>
+              <th scope="col" data-orden="numero">Población 2022</th>
+              <th scope="col" data-orden="numero">Variación absoluta</th>
+              <th scope="col" data-orden="numero">Variación %</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <section class="cierre envoltorio revelar">
+    <div class="cierre__sol" aria-hidden="true"></div>
+    <p class="etiqueta">Cierre</p>
+    <h2>Los datos no son el final:<br><em>son la pregunta.</em></h2>
+    <p>
+      Detrás de cada barra hay una casa, una escuela, una canilla o una conexión que
+      falta. El Censo 2022 deja el mapa sobre la mesa; lo que sigue es decidir qué
+      hacer con él.
+    </p>
+    <a class="boton" href="https://censo.gob.ar/index.php/datos_definitivos/" target="_blank" rel="noopener">
+      Ver la fuente en INDEC
+      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltorio pie__interior">
+    <div>
+      <p class="pie__titulo">Censo 2022 · Tablero de datos</p>
+      <p class="pie__texto">
+        Trabajo Práctico Nro. 2 · Inteligencia Artificial Generativa para Todos ·
+        Nodo Tecnológico de Catamarca.
+      </p>
+    </div>
+    <div class="pie__fuente">
+      <p>Fuente: INDEC, Censo Nacional de Población, Hogares y Viviendas 2022. Resultados definitivos.</p>
+      <p>Datos procesados con Python y visualizados con Chart.js.</p>
+    </div>
+  </div>
+  <div class="envoltorio pie__firma">
+    <span>Hecho con datos públicos de la República Argentina.</span>
+    <span>2026</span>
+  </div>
+</footer>
+
+<noscript>
+  <div class="sin-js envoltorio">
+    Este tablero necesita JavaScript para dibujar los gráficos. Los datos completos están
+    disponibles en la planilla <strong>datos/datos_censo_2022.xlsx</strong>.
+  </div>
+</noscript>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
