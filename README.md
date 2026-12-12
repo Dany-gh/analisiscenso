@@ -60,7 +60,9 @@ El script lee `datos/datos_censo_2022.xlsx`, no modifica el original y reescribe
 
 ## Publicación
 
-El sitio es estático, así que puede publicarse en Vercel importando este repositorio sin configuración adicional (Vercel detecta `index.html` en la raíz). Estado actual: publicado en GitHub, pendiente la puesta en línea en Vercel.
+El sitio está en línea en Vercel: **<https://analisiscenso-tau.vercel.app/>**.
+
+Es estático, así que se publicó importando este repositorio sin configuración adicional (Vercel detecta `index.html` en la raíz). Cada `push` a `main` vuelve a desplegar automáticamente.
 
 ## Tecnologías
 
@@ -72,6 +74,7 @@ El sitio es estático, así que puede publicarse en Vercel importando este repos
 
 | Fecha | Cambio | Detalle |
 |---|---|---|
+| 2026-12-11 | Publicación en Vercel | Sitio en línea en <https://analisiscenso-tau.vercel.app/> con deploy automático desde `main`. |
 | 2026-12-11 | Publicación inicial del tablero | Se agregan `index.html`, `css/`, `js/`, `vendor/`, `datos/` y `herramientas/` con el tablero completo del Censo 2022. |
 | 2026-12-11 | README del repositorio | Descripción inicial del proyecto creada desde GitHub (commit `eeefced`). |
 
